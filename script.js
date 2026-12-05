@@ -4,6 +4,7 @@
 
 /* ── Film Data ────────────────────────────────────────────── */
 const MOVIES = [ 
+    { id: 73, title: "toy story 5", year:2026 , rating: "N/A", genre: "", duration: "141", badge: "HD", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkQtJ_i8pCXlJPmx5CIXuyM2wc6H3fKKQCOmN8UcFNdjW_WTcYhvQlOdg&s=10", link: "https://playmogo.com/e/v3h7vc384wb6" },
      { id: 1, title: "kung fu panda", genre: "komedi ",  badge: "HD", poster: "https://resizing.flixster.com/bUHfz6f5Jl-STdX8vdyauuFMIfY=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzUwMzUyZGMxLTViMjAtNDM5MS04YjhmLTRlNzU1YWNlMzViZS53ZWJw", link: "https://playmogo.com/e/xl2f6ejkngh0" },
      { id: 73, title: "Ferdinandi", year: 2017, rating: "N/A", genre: "Animation/Comedy", duration: "1h 48m", badge: "HD", poster: "https://m.media-amazon.com/images/I/71dNGAcNWwL._UF894,1000_QL80_.jpg", link: "https://playmogo.com/e/kakr55dbrlk6" },
      { id: 1, title: "Herkuli", genre: "",  badge: "HD", poster: "https://openair.al/wp-content/uploads/2024/07/Herkuli-OpenAir-Tirana.jpg", link: "https://playmogo.com/e/swek29vck6yl" },
