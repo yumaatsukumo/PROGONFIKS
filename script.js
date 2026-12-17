@@ -4,6 +4,8 @@
 
 /* ── Film Data ────────────────────────────────────────────── */
 const MOVIES = [ 
+     { id: 1, title: "KRUDET 2 ", genre: "KOMEDI",  badge: "HD", poster: "https://openair.al/wp-content/uploads/2024/07/Herkuli-OpenAir-Tirana.jpg", link: "https://playmogo.com/e/li4wqlmp3gc0" },
+   { id: 1, title: "KRUDET ", genre: "KOMEDI",  badge: "HD", poster: "https://openair.al/wp-content/uploads/2024/07/Herkuli-OpenAir-Tirana.jpg", link: "https://playmogo.com/d/cvzx6jyxi626" },
      { id: 80, title: "Rruga per ne eldorado", year: 2000, rating: "N/A", genre: "Animation/Adventure", duration: "1h 29m", badge: "HD", poster: "https://unshavedmouse.com/wp-content/uploads/2018/03/a-road-to-el-dorado-front.jpg?w=620", link: "https://playmogo.com/e/5hz2843qb5jg" },
     { id: 73, title: "toy story 5", year:2026 , rating: "N/A", genre: "", duration: "141", badge: "HD", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkQtJ_i8pCXlJPmx5CIXuyM2wc6H3fKKQCOmN8UcFNdjW_WTcYhvQlOdg&s=10", link: "https://playmogo.com/e/v3h7vc384wb6" },
      { id: 1, title: "kung fu panda", genre: "komedi ",  badge: "HD", poster: "https://resizing.flixster.com/bUHfz6f5Jl-STdX8vdyauuFMIfY=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzUwMzUyZGMxLTViMjAtNDM5MS04YjhmLTRlNzU1YWNlMzViZS53ZWJw", link: "https://playmogo.com/e/xl2f6ejkngh0" },
