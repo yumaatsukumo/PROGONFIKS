@@ -4,7 +4,7 @@
             
 /* ── Film Data ────────────────────────────────────────────── */
 const MOVIES = [ 
- { id: 73, title: "toy story 5", year:2026 , rating: "N/A", genre: "", duration: "141", badge: "HD", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkQtJ_i8pCXlJPmx5CIXuyM2wc6H3fKKQCOmN8UcFNdjW_WTcYhvQlOdg&s=10", link: "https://playmogo.com/e/v3h7vc384wb6" },
+    { id: 73, title: "toy story 5", year:2026 , rating: "N/A", genre: "", duration: "141", badge: "HD", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkQtJ_i8pCXlJPmx5CIXuyM2wc6H3fKKQCOmN8UcFNdjW_WTcYhvQlOdg&s=10", link: "https://playmogo.com/e/v3h7vc384wb6" },
    { id: 1, title: "Grinchi", year: 2000, rating: "N/A", genre: "Family/Fantasy", duration: "1h 44m", badge: "HD", poster: "https://image.tmdb.org/t/p/w600_and_h900_bestv2/smxA8yvZ0LzDPer9BIRd4pyOpx1.jpg", link: "https://myvidplay.com/d/ng5wrcu53s4e" },
   { id: 2, title: "Si i vodhi Grinchi Krishtlindjet", year: 2000, rating: "N/A", genre: "Family/Comedy", duration: "1h 44m", badge: "HD", poster: "https://albaniandubs.weebly.com/uploads/5/7/8/2/57825701/si-vodhi-grinci-krishtlindjet-2000-albanian-dubs_orig.jpg", link: "https://myvidplay.com/e/uh6mw6lae8v7" },
   { id: 3, title: "Kenget e Krishtlindjeve", year: 2009, rating: "N/A", genre: "Drama/Fantasy", duration: "1h 36m", badge: "HD", poster: "https://upload.wikimedia.org/wikipedia/en/8/8d/ChistmasCarol2009-Poster.jpg", link: "https://myvidplay.com/e/u83s4r9sphq8" },
@@ -55,7 +55,6 @@ const MOVIES = [
      { id: 1, title: "BATMAN", genre: "",  badge: "HD", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOTfQ6u8In9u-xuY_omBLkboRm-Otk0VufLA&s", link: "https://myvidplay.com/e/fzjfgtm8d57s" },
      { id: 1, title: "Djemt e kqij 2 ", genre: "aksion ",  badge: "HD", poster: "https://m.media-amazon.com/images/I/71o-DXhBu4L.jpg", link: "https://myvidplay.com/e/6ju59cx221b5" },
      { id: 11, title: "KAPITEN BREKUSHI", year: 2017, rating: "7.5", genre: "Animation/Comedy", duration: "1h 29m", badge: "HD", poster: "https://images.pathe-thuis.nl/12839_450x640.jpg", link: "https://playmogo.com/e/kwvv33rjqs7p" },
-  =
   { id: 7, title: "YU GI OH Piramida e Drites", year: 2004, rating: "N/A", genre: "Anime/Action", duration: "1h 39m", badge: "HD", poster: "https://cdn.beacons.ai/user_content/dSip6zLoXifRmvnZMDMZRKWwPGq1/referenced_images/beeef01a-4120-4f02-8b3b-8eb80fc5ecdf__link-in-bio__links-block__home__3a0fc4f5-9c21-45d6-93c3-9c092f0cc5c6__3d7ab190-06c8-4913-b1e7-833f273b37f5__12569018-bde9-4d9f-a55e-26405d829fbd.webp?t=1742304063687", link: "https://myvidplay.com/e/oryormwp4cp0" },
   { id: 8, title: "YU GI OH Ana e Erresires", year: 2006, rating: "N/A", genre: "Anime/Action", duration: "1h 35m", badge: "HD", poster: "https://cdn.beacons.ai/user_content/dSip6zLoXifRmvnZMDMZRKWwPGq1/referenced_images/7a9ef58e-b797-4e41-936c-90479a32aac9__link-in-bio__links-block__home__3a0fc4f5-9c21-45d6-93c3-9c092f0cc5c6__bd30459f-836a-4441-b696-900f719fd0a5__de01a3c7-3a3f-41bc-833e-65fab0f39ed7.webp?t=1741951381709", link: "https://myvidplay.com/e/rwmgkzxsrndp" },
   { id: 9, title: "Gjithcka dua per krishtlindje", year: 2007, rating: "N/A", genre: "Family/Comedy", duration: "1h 35m", badge: "HD", poster: "https://m.media-amazon.com/images/M/MV5BNDJhMmVjMzEtNmE3Yy00YjczLTk0YzItY2IyMmEyMzY1ZTQ2XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg", link: "https://myvidplay.com/e/n32tz811r6i0" },
@@ -148,6 +147,13 @@ const MOVIES = [
 const CARDS_PER_PAGE = 12;
 let currentPage    = 1;
 let filteredMovies = [...MOVIES];
+let searchQuery    = '';
+let festiveOnly    = false;
+
+/* ── Festive helper: which movies count as "festive" ──────── */
+// A movie is festive if it has `festive: true`, or its title matches.
+const FESTIVE_RE = /krishtlind|grinch|vetem ne shtepi|klaus|ekspresi polar|frozen/i;
+const isFestive  = m => m.festive === true || FESTIVE_RE.test(m.title);
 
 /* ═══════════════════════════════════════════════════════════
    THEME TOGGLE
@@ -207,13 +213,13 @@ function renderMovies(movies, page) {
   if (noResults) noResults.classList.remove('visible');
 
   grid.innerHTML = slice.map(m => `
-    <a href="${m.link}" class="movie-card" target="_blank">
+    <a href="${m.link}" class="movie-card${isFestive(m) ? ' festive' : ''}" target="_blank">
       <div class="movie-poster">
         ${m.poster ? 
           `<img src="${m.poster}" alt="${m.title}" class="movie-poster-img" onerror="this.src='https://via.placeholder.com/300x450?text=Pa+Poster'">` : 
           `<div class="poster-placeholder"><span>🎬</span><br>PA POSTER</div>`
         }
-        ${m.badge ? `<div class="movie-badge">${m.badge}</div>` : ''}
+        ${m.badge ? `<div class="movie-badge">${isFestive(m) ? '🎄 ' : ''}${m.badge}</div>` : ''}
         <div class="movie-rating">⭐ ${m.rating}</div>
         <div class="movie-overlay"><div class="overlay-play">▶</div></div>
       </div>
@@ -263,19 +269,222 @@ window.goToPage = function(page) {
 /* ═══════════════════════════════════════════════════════════
    SEARCH
    ═══════════════════════════════════════════════════════════ */
-function handleSearch(query) {
-  const q = query.trim().toLowerCase();
-  filteredMovies = MOVIES.filter(m => 
-    m.title.toLowerCase().includes(q) || 
-    m.genre.toLowerCase().includes(q)
+function applyFilters() {
+  const q = searchQuery.trim().toLowerCase();
+  filteredMovies = MOVIES.filter(m =>
+    (!festiveOnly || isFestive(m)) &&
+    (m.title.toLowerCase().includes(q) ||
+     m.genre.toLowerCase().includes(q))
   );
   currentPage = 1;
   renderMovies(filteredMovies, 1);
 }
 
+function handleSearch(query) {
+  searchQuery = query;
+  applyFilters();
+}
+
+/* ═══════════════════════════════════════════════════════════
+   🎄 FESTIVE: FILTER CHIPS
+   ═══════════════════════════════════════════════════════════ */
+function initFilterChips() {
+  const wrap = document.getElementById('filterChips');
+  if (!wrap) return;
+
+  wrap.addEventListener('click', (e) => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+
+    festiveOnly = chip.dataset.filter === 'festive';
+
+    wrap.querySelectorAll('.chip').forEach(c => {
+      const on = c === chip;
+      c.classList.toggle('active', on);
+      c.setAttribute('aria-pressed', String(on));
+    });
+
+    const title = document.querySelector('.section-title');
+    if (title) {
+      title.innerHTML = festiveOnly
+        ? 'Filmat <span>Festivë</span> 🎄'
+        : 'Të <span>Gjithë</span> Filmat';
+    }
+
+    applyFilters();
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════
+   🎄 FESTIVE: SNOWFALL
+   ═══════════════════════════════════════════════════════════ */
+function initSnow() {
+  const canvas = document.getElementById('snowCanvas');
+  const toggle = document.getElementById('snowToggle');
+  if (!canvas || !canvas.getContext) return;
+
+  const ctx = canvas.getContext('2d');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let saved = null;
+  try { saved = localStorage.getItem('pf-snow'); } catch (_) {}
+  let enabled = saved ? saved === 'on' : !reduceMotion;
+
+  let flakes = [];
+  let w = 0, h = 0, rafId = null;
+
+  function makeFlake(randomY) {
+    return {
+      x: Math.random() * w,
+      y: randomY ? Math.random() * h : -10,
+      r: Math.random() * 2.6 + 0.8,
+      speed: Math.random() * 0.9 + 0.4,
+      drift: Math.random() * 0.6 - 0.3,
+      phase: Math.random() * Math.PI * 2,
+      opacity: Math.random() * 0.5 + 0.4
+    };
+  }
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width  = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(120, Math.floor(w / 12));
+    flakes = Array.from({ length: count }, () => makeFlake(true));
+  }
+
+  function frame() {
+    ctx.clearRect(0, 0, w, h);
+    const light = document.body.classList.contains('light-mode');
+
+    for (const f of flakes) {
+      f.y += f.speed;
+      f.phase += 0.015;
+      f.x += f.drift + Math.sin(f.phase) * 0.4;
+
+      if (f.y > h + 10) Object.assign(f, makeFlake(false));
+      if (f.x > w + 10) f.x = -10;
+      else if (f.x < -10) f.x = w + 10;
+
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = light
+        ? `rgba(110,160,225,${f.opacity})`
+        : `rgba(255,255,255,${f.opacity})`;
+      ctx.fill();
+    }
+    rafId = requestAnimationFrame(frame);
+  }
+
+  function start() { if (rafId === null) rafId = requestAnimationFrame(frame); }
+  function stop() {
+    if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+    ctx.clearRect(0, 0, w, h);
+  }
+
+  function render() {
+    if (toggle) {
+      toggle.classList.toggle('off', !enabled);
+      toggle.setAttribute('aria-pressed', String(enabled));
+    }
+    if (enabled) start(); else stop();
+  }
+
+  resize();
+  render();
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resize, 150);
+  });
+
+  // Save battery: pause while the tab is hidden
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop(); else if (enabled) start();
+  });
+
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      enabled = !enabled;
+      try { localStorage.setItem('pf-snow', enabled ? 'on' : 'off'); } catch (_) {}
+      render();
+    });
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   🎄 FESTIVE: STRING LIGHTS
+   ═══════════════════════════════════════════════════════════ */
+function initLights() {
+  const list = document.getElementById('lights');
+  if (!list) return;
+
+  function build() {
+    const count = Math.max(8, Math.floor(window.innerWidth / 46));
+    list.innerHTML = '<li></li>'.repeat(count);
+  }
+
+  build();
+
+  let t;
+  window.addEventListener('resize', () => {
+    clearTimeout(t);
+    t = setTimeout(build, 200);
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════
+   🎄 FESTIVE: COUNTDOWN (Dec 1 → Jan 1)
+   ═══════════════════════════════════════════════════════════ */
+function initCountdown() {
+  const box  = document.getElementById('festiveCountdown');
+  const text = document.getElementById('festiveCountdownText');
+  if (!box || !text) return;
+
+  const now   = new Date();
+  const month = now.getMonth();   // 0–11
+  const day   = now.getDate();
+
+  const startOfDay  = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const daysBetween = (a, b) => Math.round((startOfDay(b) - startOfDay(a)) / 86400000);
+
+  let html = '';
+
+  if (month === 11) {
+    if (day < 25) {
+      const d = daysBetween(now, new Date(now.getFullYear(), 11, 25));
+      html = d === 1
+        ? 'Krishtlindja është <strong>nesër</strong>! 🎄'
+        : `Edhe <strong>${d}</strong> ditë deri në Krishtlindje`;
+    } else if (day === 25) {
+      html = '<strong>Gëzuar Krishtlindjet!</strong> 🎄';
+    } else {
+      const d = daysBetween(now, new Date(now.getFullYear() + 1, 0, 1));
+      html = d === 1
+        ? 'Viti i Ri është <strong>nesër</strong>! 🎆'
+        : `Edhe <strong>${d}</strong> ditë deri në Vitin e Ri`;
+    }
+  } else if (month === 0 && day === 1) {
+    html = '<strong>Gëzuar Vitin e Ri!</strong> 🎆';
+  }
+
+  if (html) {
+    text.innerHTML = html;
+    box.hidden = false;
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   initNavbar();
+  initSnow();
+  initLights();
+  initCountdown();
+  initFilterChips();
   renderMovies(filteredMovies, currentPage);
 
   const heroSearch = document.getElementById('heroSearch');

@@ -163,8 +163,9 @@ body.light-mode .navbar {
 
 .nav-search-btn:hover { color: var(--accent); }
 
-/* Dark/Light toggle */
-.theme-toggle {
+/* Dark/Light toggle + Snow toggle */
+.theme-toggle,
+.snow-toggle {
   width: 38px; height: 38px;
   display: flex; align-items: center; justify-content: center;
   background: var(--bg-glass);
@@ -176,7 +177,8 @@ body.light-mode .navbar {
   flex-shrink: 0;
 }
 
-.theme-toggle:hover {
+.theme-toggle:hover,
+.snow-toggle:hover {
   background: var(--accent);
   color: #fff; border-color: var(--accent);
   box-shadow: var(--shadow-accent);
@@ -809,4 +811,249 @@ body.light-mode .movie-card {
 
 body.light-mode .movie-card:hover {
   box-shadow: 0 12px 40px rgba(229,9,20,0.15), 0 4px 20px rgba(0,0,0,0.1);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   🎄 FESTIVE THEME — Krishtlindje & Viti i Ri
+   ═══════════════════════════════════════════════════════════ */
+:root {
+  --xmas-red:        #e50914;
+  --xmas-green:      #1f9d55;
+  --xmas-green-glow: rgba(31,157,85,0.35);
+  --xmas-gold:       #ffd166;
+  --xmas-gold-glow:  rgba(255,209,102,0.3);
+  --candy-white:     #ffffff;
+}
+
+body.light-mode {
+  --xmas-gold:   #b07d12;   /* darker gold, readable on light bg */
+  --candy-white: #e9e9f2;
+}
+
+/* ── Snowfall canvas ──────────────────────────────────────── */
+#snowCanvas {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 998;
+}
+
+/* ── Santa hat on the logo ────────────────────────────────── */
+.nav-logo .logo-hat {
+  display: inline-block;
+  margin-right: 6px;
+  font-size: 22px;
+  vertical-align: 2px;
+  transform: rotate(-12deg);
+  text-shadow: none;
+}
+
+/* ── String lights hanging under the navbar ───────────────── */
+.lights {
+  position: absolute; left: 0; right: 0; top: 100%;
+  height: 0;
+  list-style: none;
+  display: flex; justify-content: space-around;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.lights::before {                       /* the wire */
+  content: '';
+  position: absolute; left: 0; right: 0; top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #17321f, #2e6a43, #17321f);
+  opacity: 0.85;
+}
+
+.lights li {
+  --bulb: #ff3b3b;
+  position: relative;
+  width: 10px; height: 16px;
+  margin-top: 2px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--bulb);
+  box-shadow: 0 0 10px 2px var(--bulb);
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+.lights li::before {                    /* the socket */
+  content: '';
+  position: absolute; top: -4px; left: 50%;
+  width: 6px; height: 5px;
+  transform: translateX(-50%);
+  background: #1b1b1b;
+  border-radius: 1px;
+}
+
+.lights li:nth-child(even) { margin-top: 6px; }   /* little sag in the wire */
+.lights li:nth-child(4n+1) { --bulb: #ff3b3b; animation-delay: 0s; }
+.lights li:nth-child(4n+2) { --bulb: #ffd166; animation-delay: 0.6s; }
+.lights li:nth-child(4n+3) { --bulb: #2ee67a; animation-delay: 1.2s; }
+.lights li:nth-child(4n)   { --bulb: #4da3ff; animation-delay: 1.8s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1;    filter: brightness(1.15); }
+  50%      { opacity: 0.35; filter: brightness(0.7); }
+}
+
+/* ── Snow toggle button ───────────────────────────────────── */
+.snow-toggle.off { opacity: 0.55; }
+.snow-toggle.off .snow-icon { filter: grayscale(1); }
+
+/* ── Hero ─────────────────────────────────────────────────── */
+.hero::before {
+  background:
+    radial-gradient(ellipse 60% 55% at 20% 0%,  rgba(229,9,20,0.16)   0%, transparent 70%),
+    radial-gradient(ellipse 60% 55% at 80% 0%,  rgba(31,157,85,0.16)  0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(255,209,102,0.07) 0%, transparent 70%);
+}
+
+.hero .hero-eyebrow { color: var(--xmas-gold); }
+
+/* Countdown pill */
+.countdown {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-top: 24px;
+  padding: 10px 20px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, rgba(229,9,20,0.18), rgba(31,157,85,0.18));
+  border: 1px solid rgba(255,209,102,0.4);
+  color: var(--text-primary);
+  font-size: 14px; font-weight: 500;
+  opacity: 0; animation: fadeUp 0.7s 0.45s forwards;
+}
+
+.countdown[hidden] { display: none; }
+
+.countdown-icon {
+  display: inline-block; font-size: 18px;
+  animation: wiggle 2.6s ease-in-out infinite;
+}
+
+.countdown-text strong { color: var(--xmas-gold); font-weight: 700; }
+
+@keyframes wiggle {
+  0%, 40%, 100% { transform: rotate(0); }
+  10% { transform: rotate(-14deg); }
+  20% { transform: rotate(12deg); }
+  30% { transform: rotate(-8deg); }
+}
+
+/* ── Section header: candy-cane underline ─────────────────── */
+.section-header {
+  position: relative;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+}
+
+.section-header::after {
+  content: '';
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 6px; border-radius: 6px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--xmas-red) 0 10px,
+    var(--candy-white) 10px 20px
+  );
+  opacity: 0.9;
+}
+
+/* ── Filter chips ─────────────────────────────────────────── */
+.filter-chips {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-bottom: 28px;
+}
+
+.chip {
+  font-family: var(--font-body);
+  font-size: 13px; font-weight: 600; letter-spacing: 0.3px;
+  padding: 9px 18px;
+  border-radius: 50px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-glass);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.chip:hover {
+  border-color: var(--xmas-gold);
+  color: var(--text-primary);
+}
+
+.chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 4px 16px var(--accent-glow);
+}
+
+.chip-festive.active {
+  background: var(--xmas-green);
+  border-color: var(--xmas-green);
+  box-shadow: 0 4px 16px var(--xmas-green-glow);
+}
+
+/* ── Festive movie cards ──────────────────────────────────── */
+.movie-card.festive {
+  border-color: rgba(255,209,102,0.28);
+}
+
+.movie-card.festive:hover {
+  border-color: rgba(255,209,102,0.65);
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.7),
+    0 0 30px var(--xmas-gold-glow),
+    0 0 40px var(--xmas-green-glow);
+}
+
+.movie-card.festive .movie-badge {
+  background: var(--xmas-green);
+  box-shadow: 0 2px 8px var(--xmas-green-glow);
+}
+
+body.light-mode .movie-card.festive:hover {
+  box-shadow: 0 12px 40px rgba(31,157,85,0.2), 0 4px 20px rgba(0,0,0,0.1);
+}
+
+/* ── Footer ───────────────────────────────────────────────── */
+footer { position: relative; }
+
+footer::before {
+  content: '';
+  position: absolute; left: 0; right: 0; top: 0;
+  height: 5px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--xmas-red) 0 10px,
+    var(--candy-white) 10px 20px
+  );
+}
+
+.footer-greeting {
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 20px; letter-spacing: 2px;
+  color: var(--xmas-gold);
+}
+
+/* ── Mobile menu stays hidden on desktop (was showing as plain links) ── */
+.nav-mobile-menu { display: none; }
+
+/* ── Small screens: make room for the extra snow button ───── */
+@media (max-width: 600px) {
+  .navbar { gap: 8px; }
+  .nav-logo { font-size: 22px; letter-spacing: 1px; }
+  .nav-logo .logo-hat { font-size: 18px; margin-right: 3px; }
+  .nav-right { gap: 8px; }
+  .theme-toggle, .snow-toggle { width: 34px; height: 34px; }
+  .countdown { font-size: 13px; padding: 9px 16px; }
+}
+
+/* ── Respect reduced-motion preferences ───────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .lights li, .countdown-icon { animation: none; }
+  #snowCanvas { display: none; }
 }

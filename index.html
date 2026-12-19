@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PROGON FILM — Platforma Juaj e Filmave</title>
+  <title>🎄 PROGON FILM — Gëzuar Festat!</title>
   <meta name="description" content="Shikoni filmat më të mirë online. Platforma premium e streamingut.">
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,11 +11,17 @@
 </head>
 <body>
 
+<!-- Festive: snowfall canvas -->
+<canvas id="snowCanvas" aria-hidden="true"></canvas>
+
 <!-- ══════════════════════════════════════════════════════════
      NAVBAR
      ══════════════════════════════════════════════════════════ -->
 <nav class="navbar">
-  <a href="index.html" class="nav-logo">PROGON <span>FILM</span></a>
+  <!-- Festive: string lights (filled by JS) -->
+  <ul class="lights" id="lights" aria-hidden="true"></ul>
+
+  <a href="index.html" class="nav-logo"><span class="logo-hat" aria-hidden="true">🎅</span>PROGON <span>FILM</span></a>
 
   <ul class="nav-links">
     <li><a href="index.html" class="active">Kryefaqja</a></li>
@@ -33,6 +39,11 @@
         </svg>
       </button>
     </div>
+
+    <!-- Snow toggle -->
+    <button class="snow-toggle" id="snowToggle" aria-label="Ndrysho dëborën" aria-pressed="true" title="Dëbora ON/OFF">
+      <span class="snow-icon">❄️</span>
+    </button>
 
     <!-- Theme toggle -->
     <button class="theme-toggle" aria-label="Ndrysho temën">
@@ -59,9 +70,15 @@
      HERO
      ══════════════════════════════════════════════════════════ -->
 <section class="hero">
-  <p class="hero-eyebrow">▶ Streaming Premium</p>
+  <p class="hero-eyebrow">🎄 Gëzuar Festat · Streaming Premium</p>
   <h1>PROGON <span>FILM</span></h1>
   <p>Zbuloni botën e kinematografisë. Filma të zgjedhur, cilësi e lartë dhe eksperiencë e pakrahasueshme.</p>
+
+  <!-- Festive: countdown (filled by JS) -->
+  <div class="countdown" id="festiveCountdown" hidden>
+    <span class="countdown-icon" aria-hidden="true">🎁</span>
+    <span class="countdown-text" id="festiveCountdownText"></span>
+  </div>
 
   <!-- Search Bar -->
   <div class="search-container">
@@ -91,6 +108,12 @@
     <span class="section-meta" id="resultCount">20 filma</span>
   </div>
 
+  <!-- Festive: filter chips -->
+  <div class="filter-chips" id="filterChips" role="group" aria-label="Filtro filmat">
+    <button class="chip active" data-filter="all" aria-pressed="true">Të gjithë</button>
+    <button class="chip chip-festive" data-filter="festive" aria-pressed="false">🎄 Filma Festivë</button>
+  </div>
+
   <!-- No results message -->
   <div class="no-results" id="noResults">
     <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin:0 auto 16px;display:block;opacity:.3">
@@ -112,6 +135,7 @@
 <footer>
   <div class="footer-logo">PROGON <span>FILM</span></div>
   <p class="footer-text">© 2025 PROGON FILM. filma free per te gjith.</p>
+  <p class="footer-greeting">🎄 Gëzuar Krishtlindjet &amp; Viti i Ri! 🎆</p>
 </footer>
 
 
