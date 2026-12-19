@@ -4,7 +4,7 @@
             
 /* ── Film Data ────────────────────────────────────────────── */
 const MOVIES = [ 
-    { id: 73, title: "toy story 5", year:2026 , rating: "N/A", genre: "", duration: "141", badge: "HD", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkQtJ_i8pCXlJPmx5CIXuyM2wc6H3fKKQCOmN8UcFNdjW_WTcYhvQlOdg&s=10", link: "https://playmogo.com/e/v3h7vc384wb6" },
+ { id: 73, title: "toy story 5", year:2026 , rating: "N/A", genre: "", duration: "141", badge: "HD", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkQtJ_i8pCXlJPmx5CIXuyM2wc6H3fKKQCOmN8UcFNdjW_WTcYhvQlOdg&s=10", link: "https://playmogo.com/e/v3h7vc384wb6" },
    { id: 1, title: "Grinchi", year: 2000, rating: "N/A", genre: "Family/Fantasy", duration: "1h 44m", badge: "HD", poster: "https://image.tmdb.org/t/p/w600_and_h900_bestv2/smxA8yvZ0LzDPer9BIRd4pyOpx1.jpg", link: "https://myvidplay.com/d/ng5wrcu53s4e" },
   { id: 2, title: "Si i vodhi Grinchi Krishtlindjet", year: 2000, rating: "N/A", genre: "Family/Comedy", duration: "1h 44m", badge: "HD", poster: "https://albaniandubs.weebly.com/uploads/5/7/8/2/57825701/si-vodhi-grinci-krishtlindjet-2000-albanian-dubs_orig.jpg", link: "https://myvidplay.com/e/uh6mw6lae8v7" },
   { id: 3, title: "Kenget e Krishtlindjeve", year: 2009, rating: "N/A", genre: "Drama/Fantasy", duration: "1h 36m", badge: "HD", poster: "https://upload.wikimedia.org/wikipedia/en/8/8d/ChistmasCarol2009-Poster.jpg", link: "https://myvidplay.com/e/u83s4r9sphq8" },
